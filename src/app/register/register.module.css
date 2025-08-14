@@ -1,0 +1,179 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(135deg, #f093a1 0%, #e78d96 50%, #d4869c 100%);
+  padding: 20px;
+}
+
+.backgroundImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.registerCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #8b5a6b;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.inputGroup {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid transparent;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input::placeholder {
+  color: #999;
+}
+
+.input:focus {
+  border-color: #e78d96;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 0 3px rgba(231, 141, 150, 0.2);
+}
+
+.error {
+  background: #ffe6e6;
+  color: #cc0000;
+  padding: 12px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  border: 1px solid #ffcccc;
+}
+
+.registerButton {
+  background: linear-gradient(135deg, #8b5a6b 0%, #a4677a 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.registerButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #9d6478 0%, #b3748c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 90, 107, 0.3);
+}
+
+.registerButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.loginLink {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.loginLink a {
+  color: #8b5a6b;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.loginLink a:hover {
+  color: #a4677a;
+  text-decoration: underline;
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+  
+  .registerCard {
+    padding: 30px 20px;
+  }
+  
+  .title {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+  
+  .input {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+  
+  .registerButton {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
+
+/* Responsive para tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .registerCard {
+    max-width: 450px;
+    padding: 45px 35px;
+  }
+}
+
+/* Responsive para desktop */
+@media (min-width: 769px) {
+  .registerCard {
+    max-width: 400px;
+  }
+  
+  .title {
+    font-size: 2.8rem;
+  }
+}

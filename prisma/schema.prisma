@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  fullname String @db.VarChar(32)
+  email    String @unique @db.VarChar(32)
+  password String @db.VarChar(64)
+
+  @@map("users")
+}
+
+model Platform {
+  id    Int    @id @default(autoincrement())
+  name  String @db.VarChar(32)
+  games Game[]
+
+  @@map("platforms")
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @db.VarChar(32)
+  games Game[]
+
+  @@map("categories")
+}
+
+model Game {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(32)
+  platform_id Int
+  category_id Int
+  cover       String   @db.VarChar(64)
+  year        Int      @db.Year
+
+  platform Platform @relation(fields: [platform_id], references: [id])
+  category Category @relation(fields: [category_id], references: [id])
+
+  @@index([platform_id])
+  @@index([category_id])
+  @@map("games")
+}

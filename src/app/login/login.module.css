@@ -1,0 +1,190 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(135deg, #f093a1 0%, #e78d96 50%, #d4869c 100%);
+  padding: 20px;
+}
+
+/* Espacio para imagen de fondo PNG - actualizar cuando tengas la imagen */
+/* .backgroundImage (ahora solo es el contenedor para el <Image />) */
+.backgroundImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none; /* la imagen no bloquea los clics */
+}
+/* (Se eliminaron las reglas background-image, background-size, opacity aquí) */
+.loginCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: clamp(28px, 2vw + 16px, 48px) clamp(22px, 1.6vw + 12px, 36px);
+  width: 100%;
+  max-width: clamp(320px, 80vw, 520px);
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-size: clamp(2rem, 3vw + 1rem, 3rem);
+  font-weight: bold;
+  color: #8b5a6b;
+  margin-bottom: clamp(24px, 2vw + 12px, 44px);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputGroup {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: clamp(12px, 1.2vw + 8px, 18px) clamp(16px, 1.2vw + 10px, 24px);
+  border: 2px solid transparent;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.95rem, 0.5vw + 0.85rem, 1.1rem);
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input::placeholder {
+  color: #999;
+}
+
+.input:focus {
+  border-color: #e78d96;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 0 3px rgba(231, 141, 150, 0.2);
+}
+
+.error {
+  background: #ffe6e6;
+  color: #cc0000;
+  padding: 12px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  border: 1px solid #ffcccc;
+}
+
+.loginButton {
+  background: linear-gradient(135deg, #8b5a6b 0%, #a4677a 100%);
+  color: white;
+  border: none;
+  padding: clamp(12px, 1.2vw + 8px, 18px) clamp(20px, 1.6vw + 12px, 30px);
+  border-radius: 25px;
+  font-size: clamp(1rem, 0.6vw + 0.9rem, 1.25rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.loginButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #9d6478 0%, #b3748c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 90, 107, 0.3);
+}
+
+.loginButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.registerLink {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.registerLink a {
+  color: #8b5a6b;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.registerLink a:hover {
+  color: #a4677a;
+  text-decoration: underline;
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+  
+  .loginCard {
+    padding: 30px 20px;
+  }
+  
+  .title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  
+  .input {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+  
+  .loginButton {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
+
+/* Responsive para tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .loginCard {
+    max-width: 450px;
+    padding: 45px 35px;
+  }
+}
+
+/* Responsive para desktop */
+@media (min-width: 769px) {
+  .loginCard {
+    max-width: 400px;
+  }
+  
+  .title {
+    font-size: 2.8rem;
+  }
+}
+
+.adminInfo {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.adminInfo p {
+  margin: 5px 0;
+}
+
+.adminInfo strong {
+  color: rgba(255, 255, 255, 0.95);
+}
